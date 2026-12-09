@@ -1,0 +1,44 @@
+package:
+  name: metnano
+  version: "0.1.0"
+
+source:
+  url: https://github.com/levesquelab-ibis/MetNano/archive/refs/heads/main.zip
+  #sha256: REPLACE_WITH_SHA256
+  #path : ~/MetNano
+
+build:
+  number: 0
+
+requirements:
+  host:
+    - python =3.14.3    #os.process_cpu_count() available from v3.13 onward
+
+  run:
+    - python =3.14.3
+    - pigz
+    - assembly-stats =1.0.1
+    - nanoplot =1.46.2
+    - nanoqc =0.10.0
+    - chopper =0.12.0
+    - minimap2 =2.30
+    - seqkit =2.13.0
+    - kraken2 =2.17.1
+    - bracken =3.1p1
+    - kraken-biom =1.2.0
+
+test:
+  commands:
+    - MetNano -h
+
+about:
+  home: https://github.com/levesquelab-ibis/MetNano
+  license:
+  summary:
+  description:
+
+extra:
+  recipe-maintainers:
+    - anthonypiot91
+    - jeffgauthier
+    - guillaumeQnguyen
